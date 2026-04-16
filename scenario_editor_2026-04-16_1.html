@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Engine — Scenario Editor</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Playfair+Display:wght@400;600;700;900&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--parchment:#f4ecd8;--parchment-dark:#e8dcc4;--parchment-darker:#d4c8a8;--ink:#2c1810;--ink-light:#5c4a3a;--ink-faint:#8a7a68;--copper:#b87333;--copper-dark:#8b5a2b;--copper-glow:#d4943a;--rust:#9b3a26;--sea:#5a7a8a;--green:#4a6a3a;--surface:#ece2cc;--surface2:#e0d4ba;--border:#c4b898;--border-dark:#a89878;--font-display:'Playfair Display','Georgia',serif;--font-body:'IM Fell English','Palatino',serif;--font-mono:'Source Code Pro',monospace;--radius:3px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-body);font-size:14px;background:var(--parchment-dark);color:var(--ink);height:100vh;display:grid;grid-template-rows:52px 1fr 30px;grid-template-columns:260px 1fr 310px;overflow:hidden}
+header{grid-column:1/-1;background:linear-gradient(180deg,#3a2820,#2c1810);border-bottom:3px solid var(--copper);display:flex;align-items:center;padding:0 20px;gap:14px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+header h1{font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--copper-glow);letter-spacing:1px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+header h1 span{font-weight:400;color:var(--parchment-darker);font-size:16px}
+header .sep{width:1px;height:28px;background:#5a4030}
+header button{background:#4a3628;color:var(--parchment);border:1px solid #6a5040;padding:6px 16px;border-radius:var(--radius);cursor:pointer;font-family:var(--font-body);font-size:13px;transition:all .2s;text-shadow:0 1px 1px rgba(0,0,0,.3)}
+header button:hover{background:#5a4638;border-color:var(--copper)}
+header button.primary{background:linear-gradient(180deg,var(--copper),var(--copper-dark));border-color:var(--copper-glow);color:#fff;font-weight:600}
+header button.primary:hover{background:linear-gradient(180deg,var(--copper-glow),var(--copper))}
+header .autosave{color:var(--copper-glow);font-size:12px;font-style:italic;margin-left:auto;opacity:0;transition:opacity .4s}
+header .autosave.show{opacity:1}
+.sidebar-left{background:var(--parchment);background-image:repeating-linear-gradient(0deg,transparent,transparent 23px,rgba(180,160,130,.15) 23px,rgba(180,160,130,.15) 24px);border-right:2px solid var(--border-dark);overflow-y:auto;box-shadow:inset -4px 0 8px rgba(44,24,16,.06)}
+.sidebar-left h3{font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--copper-dark);padding:10px 12px 4px;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:1.5px;font-variant:small-caps}
+.entity-item{padding:5px 12px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:13px;border-left:3px solid transparent;transition:all .1s}
+.entity-item:hover{background:var(--surface2)}
+.entity-item.selected{background:var(--surface2);border-left-color:var(--copper)}
+.entity-item .meta{color:var(--ink-faint);font-size:11px;font-family:var(--font-mono)}
+.add-btn{width:calc(100% - 20px);margin:4px 10px;padding:4px;background:0 0;border:1px dashed var(--border);color:var(--ink-faint);cursor:pointer;border-radius:var(--radius);font-size:11px;font-family:var(--font-body)}
+.add-btn:hover{border-color:var(--copper);color:var(--copper-dark)}
+.canvas-wrap{position:relative;overflow:hidden;background:var(--parchment);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),radial-gradient(ellipse at 40% 40%,var(--parchment),var(--parchment-dark) 70%,var(--parchment-darker))}
+.canvas-wrap .map-hint{position:absolute;bottom:12px;left:12px;font-size:11px;color:var(--ink-faint);font-style:italic;pointer-events:none;text-shadow:0 1px 0 rgba(244,236,216,.8)}
+canvas{display:block;width:100%;height:100%}
+.sidebar-right{background:var(--parchment);background-image:repeating-linear-gradient(0deg,transparent,transparent 23px,rgba(180,160,130,.12) 23px,rgba(180,160,130,.12) 24px);border-left:2px solid var(--border-dark);overflow-y:auto;padding:14px;box-shadow:inset 4px 0 8px rgba(44,24,16,.06)}
+.sidebar-right h3{font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--ink);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--copper)}
+.sidebar-right h4{font-family:var(--font-display);font-size:13px;font-weight:600;color:var(--copper-dark);margin:14px 0 6px;font-variant:small-caps;letter-spacing:1px}
+.field{margin-bottom:8px}
+.field label{display:block;font-size:11px;color:var(--ink-light);margin-bottom:2px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.3px}
+.field input,.field select{width:100%;background:var(--surface);border:1px solid var(--border);color:var(--ink);padding:5px 7px;border-radius:var(--radius);font-family:var(--font-mono);font-size:12px;box-shadow:inset 0 1px 2px rgba(44,24,16,.08)}
+.field input:focus,.field select:focus{outline:0;border-color:var(--copper)}
+.field-row{display:flex;gap:8px}.field-row .field{flex:1}
+.range-val{color:var(--copper-dark);font-size:11px;float:right;font-family:var(--font-mono)}
+.check-row{display:flex;gap:12px;margin:6px 0;flex-wrap:wrap}
+.check-row label{font-size:12px;cursor:pointer;display:flex;align-items:center;gap:3px}
+.check-row input[type=checkbox]{accent-color:var(--copper)}
+.delete-btn{width:100%;padding:5px;margin-top:14px;background:0 0;border:1px solid var(--rust);color:var(--rust);cursor:pointer;border-radius:var(--radius);font-size:11px;font-family:var(--font-body)}
+.delete-btn:hover{background:rgba(155,58,38,.08)}
+.section-note{font-size:11px;font-style:italic;color:var(--ink-faint);margin:4px 0 8px;line-height:1.4}
+.map-upload-area{border:2px dashed var(--border);border-radius:var(--radius);padding:12px;text-align:center;color:var(--ink-faint);font-size:12px;cursor:pointer;margin-bottom:8px;transition:all .2s}
+.map-upload-area:hover{border-color:var(--copper);color:var(--copper-dark)}
+.map-upload-area.has-map{border-style:solid;border-color:var(--green);color:var(--green)}
+.small-btn{font-size:11px;padding:3px 8px;background:var(--surface);border:1px solid var(--border);color:var(--ink-faint);cursor:pointer;border-radius:var(--radius);margin:4px 0;font-family:var(--font-body)}
+.small-btn:hover{border-color:var(--copper)}
+footer{grid-column:1/-1;background:var(--ink);border-top:2px solid var(--copper-dark);display:flex;align-items:center;padding:0 16px;font-size:11px;color:#8a7a68;gap:16px;font-family:var(--font-mono)}
+footer .accent{color:var(--copper-glow)}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:var(--parchment-dark)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;border:2px solid var(--parchment-dark)}::-webkit-scrollbar-thumb:hover{background:var(--border-dark)}
+input[type=range]{-webkit-appearance:none;height:6px;background:var(--border);border-radius:3px;border:none;box-shadow:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;background:var(--copper);border-radius:50%;cursor:pointer;border:2px solid var(--parchment);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+<header>
+<h1>⚙ World Engine <span>— Scenario Editor</span></h1>
+<span class="sep"></span>
+<button onclick="newScenario()">New</button>
+<button onclick="document.getElementById('fileInput').click()">Load JSON</button>
+<input type="file" id="fileInput" accept=".json" style="display:none" onchange="loadFile(event)">
+<button class="primary" onclick="saveJSON()">Save JSON</button>
+<span class="autosave" id="autosaveMsg">✓ saved to browser</span>
+</header>
+<div class="sidebar-left" id="entityList"></div>
+<div class="canvas-wrap">
+<canvas id="mapCanvas"></canvas>
+<div class="map-hint">Drag regions to position · Shift+click to add · Ctrl+drag midpoint to curve connections</div>
+</div>
+<div class="sidebar-right" id="propEditor"><h3>Properties</h3><p style="color:var(--ink-faint);font-size:13px;margin-top:40px;font-style:italic;">Select an entity to edit.</p></div>
+<footer>
+<span id="statusRegions" class="accent">0 regions</span>
+<span id="statusConns">0 connections</span>
+<span id="statusPolities">0 polities</span>
+<span style="margin-left:auto;font-style:italic;">Background map stored in JSON · Curves via Ctrl+drag</span>
+</footer>
+<script>
+"use strict";
+
+// STATE
+var scenario = {
+  meta: {name:"New World", start_year:10000, start_season:"SPRING", random_seed:42, tech_level:"early_modern"},
+  regions: [], connections: [], polities: [], relations: [],
+  background_map: null
+};
+var selected = null;
+var dragging = null;
+var draggingCP = null;
+var dragOffset = {x:0, y:0};
+var bgImage = null;
+
+var PC = ['#8B4513','#2E6B4F','#4A5A8A','#8B2252','#6B5B3A','#2B4B6F','#7B3F3F','#3A6A5A','#6A4B7A','#5A7A3A'];
+var STORAGE_KEY = 'world_engine_scenario_v2';
+
+// CALLBACK REGISTRY — the key change. HTML never contains stringified arrow functions.
+var callbacks = {};
+var cbCounter = 0;
+
+function reg(fn) {
+  var id = 'cb' + (++cbCounter);
+  callbacks[id] = fn;
+  return id;
+}
+
+function cb(id, value) {
+  var fn = callbacks[id];
+  if (fn) fn(value);
+}
+
+function clearCallbacks() {
+  callbacks = {};
+  cbCounter = 0;
+}
+
+// AUTOSAVE / FILE IO
+function autosave() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(scenario));
+    var m = document.getElementById('autosaveMsg');
+    m.classList.add('show');
+    setTimeout(function() { m.classList.remove('show'); }, 2000);
+  } catch(e) {}
+}
+
+function autoload() {
+  try {
+    var s = localStorage.getItem(STORAGE_KEY);
+    if (s) { scenario = JSON.parse(s); return true; }
+  } catch(e) {}
+  return false;
+}
+
+function loadBgMap(dataUrl) {
+  scenario.background_map = dataUrl;
+  bgImage = new Image();
+  bgImage.onload = drawMap;
+  bgImage.src = dataUrl;
+}
+
+function removeBgMap() {
+  scenario.background_map = null;
+  bgImage = null;
+  changed();
+}
+
+function handleMapUpload(event) {
+  var file = event.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e) { loadBgMap(e.target.result); changed(); };
+  reader.readAsDataURL(file);
+  event.target.value = '';
+}
+
+function loadFile(event) {
+  var file = event.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      scenario = JSON.parse(e.target.result);
+      for (var i = 0; i < scenario.regions.length; i++) {
+        var r = scenario.regions[i];
+        if (r.lat === undefined) r.lat = Math.cos(i * 0.8) * 3;
+        if (r.lon === undefined) r.lon = Math.sin(i * 0.8) * 3;
+      }
+      if (scenario.background_map) loadBgMap(scenario.background_map);
+      else bgImage = null;
+      selected = null;
+      refresh();
+      autosave();
+    } catch(err) { alert('Invalid JSON: ' + err.message); }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function saveJSON() {
+  var blob = new Blob([JSON.stringify(scenario, null, 2)], {type:'application/json'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = (scenario.meta.name || 'scenario').replace(/\s+/g, '_').toLowerCase() + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function newScenario() {
+  if (!confirm('Create new scenario? Unsaved changes will be lost.')) return;
+  scenario = {
+    meta: {name:"New World", start_year:10000, start_season:"SPRING", random_seed:42, tech_level:"early_modern"},
+    regions: [], connections: [], polities: [], relations: [], background_map: null
+  };
+  bgImage = null;
+  selected = null;
+  refresh();
+  autosave();
+}
+
+// HTML BUILDERS — always use callback registry IDs
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function(c) {
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+
+function textField(label, value, onchange) {
+  var id = reg(onchange);
+  return '<div class="field"><label>' + esc(label) + '</label>' +
+    '<input type="text" value="' + esc(value) + '" onchange="cb(\'' + id + '\', this.value)"></div>';
+}
+
+function numField(label, value, onchange) {
+  var id = reg(onchange);
+  return '<div class="field"><label>' + esc(label) + '</label>' +
+    '<input type="number" value="' + value + '" onchange="cb(\'' + id + '\', this.value)"></div>';
+}
+
+function selField(label, options, current, onchange) {
+  var id = reg(onchange);
+  var opts = '';
+  for (var i = 0; i < options.length; i++) {
+    var v = options[i];
+    opts += '<option value="' + esc(v) + '"' + (v === current ? ' selected' : '') + '>' + esc(v) + '</option>';
+  }
+  return '<div class="field"><label>' + esc(label) + '</label>' +
+    '<select onchange="cb(\'' + id + '\', this.value)">' + opts + '</select></div>';
+}
+
+function slider(label, value, min, max, step, onchange) {
+  var id = reg(onchange);
+  var valId = 'v_' + id;
+  return '<div class="field"><label>' + esc(label) +
+    '<span class="range-val" id="' + valId + '">' + (+value).toFixed(2) + '</span></label>' +
+    '<input type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + value + '"' +
+    ' oninput="document.getElementById(\'' + valId + '\').textContent=parseFloat(this.value).toFixed(2);cb(\'' + id + '\', this.value)"></div>';
+}
+
+function checkbox(label, checked, onchange) {
+  var id = reg(onchange);
+  return '<label><input type="checkbox" ' + (checked ? 'checked' : '') +
+    ' onchange="cb(\'' + id + '\', this.checked)"> ' + esc(label) + '</label>';
+}
+
+function btn(label, onclick, cls) {
+  var id = reg(onclick);
+  return '<button class="' + (cls || 'small-btn') + '" onclick="cb(\'' + id + '\')">' + esc(label) + '</button>';
+}
+
+// ENTITY LIST
+function refreshEntityList() {
+  var el = document.getElementById('entityList');
+  var polityColor = {};
+  for (var i = 0; i < scenario.polities.length; i++) {
+    polityColor[scenario.polities[i].id] = PC[i % PC.length];
+  }
+
+  var html = '<h3>World</h3>';
+  var metaSel = selected && selected.type === 'meta' ? ' selected' : '';
+  html += '<div class="entity-item' + metaSel + '" onclick="selectEntity(\'meta\',\'meta\')">' +
+    '<span>' + esc(scenario.meta.name) + '</span>' +
+    '<span class="meta">yr ' + scenario.meta.start_year + '</span></div>';
+
+  html += '<h3>Regions</h3>';
+  for (var i = 0; i < scenario.regions.length; i++) {
+    var r = scenario.regions[i];
+    var c = r.polity_id ? (polityColor[r.polity_id] || '#888') : '#888';
+    var sel = selected && selected.type === 'region' && selected.id === r.id ? ' selected' : '';
+    html += '<div class="entity-item' + sel + '" onclick="selectEntity(\'region\',\'' + esc(r.id) + '\')">' +
+      '<span><span style="color:' + c + '">●</span> ' + esc(r.name || r.id) + '</span>' +
+      '<span class="meta">' + (r.population || 0).toLocaleString() + '</span></div>';
+  }
+  html += '<button class="add-btn" onclick="addRegion()">+ Add Region</button>';
+
+  html += '<h3>Connections</h3>';
+  for (var i = 0; i < scenario.connections.length; i++) {
+    var c2 = scenario.connections[i];
+    var sel = selected && selected.type === 'connection' && selected.id === i ? ' selected' : '';
+    html += '<div class="entity-item' + sel + '" onclick="selectEntity(\'connection\',' + i + ')">' +
+      '<span>' + esc(c2.a) + ' — ' + esc(c2.b) + '</span>' +
+      '<span class="meta">' + esc((c2.type || 'LAND').substring(0, 8)) + '</span></div>';
+  }
+  html += '<button class="add-btn" onclick="addConnection()">+ Add Connection</button>';
+
+  html += '<h3>Polities</h3>';
+  for (var i = 0; i < scenario.polities.length; i++) {
+    var p = scenario.polities[i];
+    var sel = selected && selected.type === 'polity' && selected.id === p.id ? ' selected' : '';
+    html += '<div class="entity-item' + sel + '" onclick="selectEntity(\'polity\',\'' + esc(p.id) + '\')">' +
+      '<span><span style="color:' + PC[i % PC.length] + '">■</span> ' + esc(p.name || p.id) + '</span>' +
+      '<span class="meta">' + (p.regions || []).length + '</span></div>';
+  }
+  html += '<button class="add-btn" onclick="addPolity()">+ Add Polity</button>';
+
+  el.innerHTML = html;
+  document.getElementById('statusRegions').textContent = scenario.regions.length + ' regions';
+  document.getElementById('statusConns').textContent = scenario.connections.length + ' connections';
+  document.getElementById('statusPolities').textContent = scenario.polities.length + ' polities';
+}
+
+// PROPERTY EDITOR
+function selectEntity(type, id) {
+  selected = {type: type, id: id};
+  refresh();
+}
+
+function refreshPropEditor() {
+  var el = document.getElementById('propEditor');
+  clearCallbacks();
+
+  if (!selected) {
+    el.innerHTML = '<h3>Properties</h3><p style="color:var(--ink-faint);font-size:13px;margin-top:40px;font-style:italic;">Select an entity to edit.</p>';
+    return;
+  }
+
+  if (selected.type === 'meta') {
+    el.innerHTML = renderMeta();
+  } else if (selected.type === 'region') {
+    var r = findR(selected.id);
+    if (r) el.innerHTML = renderRegion(r);
+  } else if (selected.type === 'connection') {
+    var c = scenario.connections[selected.id];
+    if (c) el.innerHTML = renderConn(c, selected.id);
+  } else if (selected.type === 'polity') {
+    var p = findP(selected.id);
+    if (p) el.innerHTML = renderPolity(p);
+  }
+}
+
+function findR(id) {
+  for (var i = 0; i < scenario.regions.length; i++) {
+    if (scenario.regions[i].id === id) return scenario.regions[i];
+  }
+  return null;
+}
+
+function findP(id) {
+  for (var i = 0; i < scenario.polities.length; i++) {
+    if (scenario.polities[i].id === id) return scenario.polities[i];
+  }
+  return null;
+}
+
+function renderMeta() {
+  var m = scenario.meta;
+  var has = !!scenario.background_map;
+  var parts = ['<h3>World Settings</h3>'];
+  parts.push(textField('Name', m.name, function(v) { m.name = v; changed(); }));
+  parts.push('<div class="field-row">');
+  parts.push(numField('Start Year', m.start_year, function(v) { m.start_year = +v; changed(); }));
+  parts.push(numField('Seed', m.random_seed, function(v) { m.random_seed = +v; changed(); }));
+  parts.push('</div>');
+  parts.push(selField('Season', ['SPRING','SUMMER','AUTUMN','WINTER'], m.start_season, function(v) { m.start_season = v; changed(); }));
+  parts.push(selField('Tech Level', ['primitive','basic','medieval','early_modern','industrial'], m.tech_level || 'early_modern', function(v) { m.tech_level = v; changed(); }));
+  parts.push('<h4>Background Map</h4>');
+  parts.push('<p class="section-note">Upload an image (PNG/JPG) as the map background. It will be embedded in the JSON and used by the Python visualiser.</p>');
+  parts.push('<div class="map-upload-area ' + (has ? 'has-map' : '') + '" onclick="document.getElementById(\'mapFileInput\').click()">' +
+    (has ? '✓ Map loaded — click to replace' : 'Click to upload background map') + '</div>');
+  parts.push('<input type="file" id="mapFileInput" accept="image/*" style="display:none" onchange="handleMapUpload(event)">');
+  if (has) {
+    parts.push('<button class="delete-btn" style="border-color:var(--ink-faint);color:var(--ink-faint);margin-top:4px" onclick="removeBgMap()">Remove Map</button>');
+  }
+  return parts.join('');
+}
+
+function renderRegion(r) {
+  var env = r.environment || {};
+  var polityOpts = ['(none)'];
+  for (var i = 0; i < scenario.polities.length; i++) polityOpts.push(scenario.polities[i].id);
+  var curPol = r.polity_id || '(none)';
+  var cul = r.culture || [0, 0, 0, 0];
+  var parts = ['<h3>' + esc(r.name || r.id) + '</h3>'];
+
+  parts.push('<div class="field-row">');
+  parts.push(textField('ID', r.id, function(v) { updateRId(r.id, v); }));
+  parts.push(textField('Name', r.name || '', function(v) { r.name = v; changed(); }));
+  parts.push('</div>');
+  parts.push(numField('Population', r.population || 5000, function(v) { r.population = +v; changed(); }));
+  parts.push(selField('Polity', polityOpts, curPol, function(v) { r.polity_id = v === '(none)' ? null : v; changed(); }));
+  parts.push(selField('Economy', ['agricultural','coastal_trade','industrial','mining','pastoral'], r.economy_type || 'agricultural', function(v) { r.economy_type = v; changed(); }));
+  parts.push(textField('Ethnic', r.ethnic || 'default', function(v) { r.ethnic = v; changed(); }));
+
+  parts.push('<h4>Environment</h4>');
+  parts.push(selField('Biome', ['TROPICAL_FOREST','TEMPERATE_FOREST','BOREAL_FOREST','GRASSLAND','SAVANNA','SHRUBLAND','WETLAND','DESERT','TUNDRA','ALPINE'], env.biome || 'TEMPERATE_FOREST', function(v) { ensureEnv(r).biome = v; changed(); }));
+  parts.push('<div class="field-row">');
+  parts.push(numField('Area ha', env.area || 80000, function(v) { ensureEnv(r).area = +v; changed(); }));
+  parts.push(numField('Ag Land', env.land_ag || 30000, function(v) { ensureEnv(r).land_ag = +v; changed(); }));
+  parts.push('</div>');
+  parts.push(slider('Soil', env.soil || 0.7, 0, 1, 0.05, function(v) { ensureEnv(r).soil = +v; changed(); }));
+  parts.push(slider('Forest', env.forest || 0.4, 0, 1, 0.05, function(v) { ensureEnv(r).forest = +v; changed(); }));
+  parts.push(slider('Water', env.water || 0.7, 0, 1, 0.05, function(v) { ensureEnv(r).water = +v; changed(); }));
+
+  parts.push('<div class="check-row">');
+  parts.push(checkbox('Coastal', !!env.coastal, function(v) { ensureEnv(r).coastal = v; changed(); }));
+  parts.push(checkbox('River', !!env.river, function(v) { ensureEnv(r).river = v; changed(); }));
+  parts.push(checkbox('Port', !!r.has_port, function(v) { r.has_port = v; changed(); }));
+  parts.push('</div>');
+
+  parts.push('<h4>Resources</h4>');
+  parts.push('<div class="check-row">');
+  parts.push(checkbox('Iron', !!r.has_iron, function(v) { r.has_iron = v; changed(); }));
+  parts.push(checkbox('Copper', !!r.has_copper, function(v) { r.has_copper = v; changed(); }));
+  parts.push(checkbox('Precious', !!r.has_precious, function(v) { r.has_precious = v; changed(); }));
+  parts.push('</div>');
+
+  parts.push('<h4>Culture</h4><p class="section-note">−1 to +1</p>');
+  parts.push(slider('Tradition↔Reform', cul[0], -1, 1, 0.1, function(v) { ensureCul(r)[0] = +v; changed(); }));
+  parts.push(slider('Militant↔Pacifist', cul[1], -1, 1, 0.1, function(v) { ensureCul(r)[1] = +v; changed(); }));
+  parts.push(slider('Collect↔Individual', cul[2], -1, 1, 0.1, function(v) { ensureCul(r)[2] = +v; changed(); }));
+  parts.push(slider('Insular↔Cosmopolitan', cul[3], -1, 1, 0.1, function(v) { ensureCul(r)[3] = +v; changed(); }));
+
+  parts.push(btn('Delete Region', function() { deleteR(r.id); }, 'delete-btn'));
+  return parts.join('');
+}
+
+function renderConn(c, idx) {
+  var rids = [];
+  for (var i = 0; i < scenario.regions.length; i++) rids.push(scenario.regions[i].id);
+  var parts = ['<h3>Connection</h3>'];
+  parts.push(selField('Region A', rids, c.a, function(v) { c.a = v; changed(); }));
+  parts.push(selField('Region B', rids, c.b, function(v) { c.b = v; changed(); }));
+  parts.push(selField('Type', ['LAND_BORDER','COASTAL_SEA_ROUTE','MOUNTAIN_PASS','NAVIGABLE_RIVER','OPEN_OCEAN_ROUTE','STRAIT'], c.type || 'LAND_BORDER', function(v) { c.type = v; changed(); }));
+  parts.push(slider('Friction', c.friction || 1.0, 0.1, 5.0, 0.1, function(v) { c.friction = +v; changed(); }));
+  parts.push(numField('Capacity', c.capacity || 300, function(v) { c.capacity = +v; changed(); }));
+  parts.push(numField('Distance', c.distance || 1.0, function(v) { c.distance = +v; changed(); }));
+  parts.push(slider('Terrain Defence', c.terrain_defence || 1.0, 0.5, 5.0, 0.5, function(v) { c.terrain_defence = +v; changed(); }));
+
+  parts.push('<h4>Curve</h4>');
+  parts.push('<p class="section-note">Ctrl+drag the midpoint handle on the map, or set offsets directly.</p>');
+  parts.push('<div class="field-row">');
+  parts.push(numField('Curve X', (c.cx || 0).toFixed(2), function(v) { c.cx = +v; changed(); }));
+  parts.push(numField('Curve Y', (c.cy || 0).toFixed(2), function(v) { c.cy = +v; changed(); }));
+  parts.push('</div>');
+  parts.push(btn('Reset Curve', function() { c.cx = 0; c.cy = 0; changed(); }));
+  parts.push(btn('Delete Connection', function() { deleteC(idx); }, 'delete-btn'));
+  return parts.join('');
+}
+
+function renderPolity(p) {
+  var gov = p.governance || [0.5, 0.5, 0.5];
+  var parts = ['<h3>' + esc(p.name || p.id) + '</h3>'];
+
+  parts.push('<div class="field-row">');
+  parts.push(textField('ID', p.id, function(v) { updatePId(p.id, v); }));
+  parts.push(textField('Name', p.name || '', function(v) { p.name = v; changed(); }));
+  parts.push('</div>');
+  parts.push(textField('Capital', p.capital || '', function(v) { p.capital = v; changed(); }));
+  parts.push(textField('Regions', (p.regions || []).join(', '), function(v) {
+    p.regions = v.split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+    changed();
+  }));
+
+  parts.push('<h4>Governance</h4>');
+  parts.push(slider('Centralisation', gov[0], 0, 1, 0.05, function(v) { ensureGov(p)[0] = +v; changed(); }));
+  parts.push(slider('Inclusiveness', gov[1], 0, 1, 0.05, function(v) { ensureGov(p)[1] = +v; changed(); }));
+  parts.push(slider('Collectivism', gov[2], 0, 1, 0.05, function(v) { ensureGov(p)[2] = +v; changed(); }));
+
+  parts.push('<h4>State</h4>');
+  parts.push(slider('Institutions', p.institutions || 0.5, 0, 1, 0.05, function(v) { p.institutions = +v; changed(); }));
+  parts.push(slider('Legitimacy', p.legitimacy || 0.7, 0, 1, 0.05, function(v) { p.legitimacy = +v; changed(); }));
+  parts.push(slider('Asabiyyah', p.asabiyyah || 0.6, 0, 1, 0.05, function(v) { p.asabiyyah = +v; changed(); }));
+  parts.push(slider('Tax Rate', p.tax_rate || 0.12, 0, 0.5, 0.01, function(v) { p.tax_rate = +v; changed(); }));
+
+  parts.push(btn('Delete Polity', function() { deleteP(p.id); }, 'delete-btn'));
+  return parts.join('');
+}
+
+// HELPERS
+function ensureEnv(r) { if (!r.environment) r.environment = {}; return r.environment; }
+function ensureCul(r) { if (!r.culture) r.culture = [0, 0, 0, 0]; return r.culture; }
+function ensureGov(p) { if (!p.governance) p.governance = [0.5, 0.5, 0.5]; return p.governance; }
+
+// CRUD
+function addRegion() {
+  var id = 'region_' + (scenario.regions.length + 1);
+  scenario.regions.push({
+    id: id, name: 'New Region', population: 5000,
+    lat: (Math.random() - 0.5) * 6, lon: (Math.random() - 0.5) * 6,
+    economy_type: 'agricultural', ethnic: 'default',
+    culture: [0, 0, 0, 0], neighbors: [],
+    environment: {biome: 'TEMPERATE_FOREST', area: 80000, soil: 0.7, forest: 0.4, water: 0.7, land_ag: 30000},
+    climate: {solar: 0.6, temp: 13, precip: 800, wind: 0.5}
+  });
+  selected = {type: 'region', id: id};
+  changed();
+}
+
+function addConnection() {
+  if (scenario.regions.length < 2) { alert('Need at least 2 regions'); return; }
+  scenario.connections.push({
+    a: scenario.regions[0].id, b: scenario.regions[1].id,
+    type: 'LAND_BORDER', friction: 1.0, capacity: 300, distance: 1.0, cx: 0, cy: 0
+  });
+  selected = {type: 'connection', id: scenario.connections.length - 1};
+  changed();
+}
+
+function addPolity() {
+  var id = 'polity_' + (scenario.polities.length + 1);
+  scenario.polities.push({
+    id: id, name: 'New Polity', regions: [], capital: '',
+    governance: [0.5, 0.5, 0.5], institutions: 0.5, legitimacy: 0.7,
+    asabiyyah: 0.6, tax_rate: 0.12, culture: [0, 0, 0, 0]
+  });
+  selected = {type: 'polity', id: id};
+  changed();
+}
+
+function deleteR(id) {
+  if (!confirm('Delete "' + id + '"?')) return;
+  scenario.regions = scenario.regions.filter(function(r) { return r.id !== id; });
+  scenario.connections = scenario.connections.filter(function(c) { return c.a !== id && c.b !== id; });
+  scenario.polities.forEach(function(p) {
+    p.regions = (p.regions || []).filter(function(r) { return r !== id; });
+  });
+  selected = null;
+  changed();
+}
+
+function deleteC(i) {
+  scenario.connections.splice(i, 1);
+  selected = null;
+  changed();
+}
+
+function deleteP(id) {
+  scenario.polities = scenario.polities.filter(function(p) { return p.id !== id; });
+  scenario.regions.forEach(function(r) { if (r.polity_id === id) r.polity_id = null; });
+  selected = null;
+  changed();
+}
+
+function updateRId(oldId, newId) {
+  if (oldId === newId || !newId) return;
+  var r = findR(oldId);
+  if (!r) return;
+  r.id = newId;
+  scenario.connections.forEach(function(c) {
+    if (c.a === oldId) c.a = newId;
+    if (c.b === oldId) c.b = newId;
+  });
+  scenario.regions.forEach(function(r2) {
+    r2.neighbors = (r2.neighbors || []).map(function(x) { return x === oldId ? newId : x; });
+  });
+  scenario.polities.forEach(function(p) {
+    p.regions = (p.regions || []).map(function(x) { return x === oldId ? newId : x; });
+    if (p.capital === oldId) p.capital = newId;
+  });
+  if (selected && selected.id === oldId) selected.id = newId;
+  changed();
+}
+
+function updatePId(oldId, newId) {
+  if (oldId === newId || !newId) return;
+  var p = findP(oldId);
+  if (!p) return;
+  p.id = newId;
+  scenario.regions.forEach(function(r) { if (r.polity_id === oldId) r.polity_id = newId; });
+  if (selected && selected.id === oldId) selected.id = newId;
+  changed();
+}
+
+function changed() {
+  refresh();
+  autosave();
+}
+
+function refresh() {
+  refreshEntityList();
+  refreshPropEditor();
+  drawMap();
+}
+
+// CANVAS
+var canvas = document.getElementById('mapCanvas');
+var ctx = canvas.getContext('2d');
+var W, H;
+
+function resizeCanvas() {
+  var wrap = canvas.parentElement;
+  var dpr = window.devicePixelRatio || 1;
+  W = canvas.width = wrap.clientWidth * dpr;
+  H = canvas.height = wrap.clientHeight * dpr;
+  canvas.style.width = wrap.clientWidth + 'px';
+  canvas.style.height = wrap.clientHeight + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  drawMap();
+}
+
+function w2s(lat, lon) {
+  var dpr = window.devicePixelRatio || 1;
+  var w = W / dpr, h = H / dpr;
+  return {x: w/2 + lon * (w/14), y: h/2 - lat * (h/12)};
+}
+
+function s2w(sx, sy) {
+  var dpr = window.devicePixelRatio || 1;
+  var w = W / dpr, h = H / dpr;
+  return {lon: (sx - w/2) / (w/14), lat: -(sy - h/2) / (h/12)};
+}
+
+function connMid(c) {
+  var ra = findR(c.a);
+  var rb = findR(c.b);
+  if (!ra || !rb) return null;
+  var pa = w2s(ra.lat || 0, ra.lon || 0);
+  var pb = w2s(rb.lat || 0, rb.lon || 0);
+  return {
+    pa: pa, pb: pb,
+    mx: (pa.x + pb.x) / 2 + (c.cx || 0) * 50,
+    my: (pa.y + pb.y) / 2 + (c.cy || 0) * 50
+  };
+}
+
+function drawMap() {
+  var dpr = window.devicePixelRatio || 1;
+  var w = W / dpr, h = H / dpr;
+  ctx.clearRect(0, 0, w, h);
+
+  if (bgImage && bgImage.complete) {
+    ctx.globalAlpha = 0.3;
+    var ia = bgImage.width / bgImage.height;
+    var ca = w / h;
+    var dw, dh, dx, dy;
+    if (ia > ca) { dh = h; dw = h * ia; dx = (w - dw) / 2; dy = 0; }
+    else { dw = w; dh = w / ia; dx = 0; dy = (h - dh) / 2; }
+    ctx.drawImage(bgImage, dx, dy, dw, dh);
+    ctx.globalAlpha = 1;
+  }
+
+  var polityColor = {};
+  for (var i = 0; i < scenario.polities.length; i++) {
+    polityColor[scenario.polities[i].id] = PC[i % PC.length];
+  }
+
+  for (var ci = 0; ci < scenario.connections.length; ci++) {
+    var c = scenario.connections[ci];
+    var m = connMid(c);
+    if (!m) continue;
+    var isSel = selected && selected.type === 'connection' && selected.id === ci;
+    var t = c.type || 'LAND_BORDER';
+
+    ctx.beginPath();
+    ctx.moveTo(m.pa.x, m.pa.y);
+    ctx.quadraticCurveTo(m.mx, m.my, m.pb.x, m.pb.y);
+
+    if (t.indexOf('SEA') >= 0 || t.indexOf('OCEAN') >= 0 || t === 'STRAIT') {
+      ctx.setLineDash([8, 5]);
+      ctx.strokeStyle = isSel ? '#9b3a26' : 'rgba(90,122,138,0.55)';
+      ctx.lineWidth = isSel ? 2.5 : 1.5;
+    } else if (t === 'MOUNTAIN_PASS') {
+      ctx.setLineDash([3, 4]);
+      ctx.strokeStyle = isSel ? '#9b3a26' : 'rgba(139,88,55,0.45)';
+      ctx.lineWidth = isSel ? 2 : 1.2;
+    } else if (t === 'NAVIGABLE_RIVER') {
+      ctx.setLineDash([]);
+      ctx.strokeStyle = isSel ? '#9b3a26' : 'rgba(70,130,180,0.5)';
+      ctx.lineWidth = isSel ? 2 : 1.5;
+    } else {
+      ctx.setLineDash([]);
+      ctx.strokeStyle = isSel ? '#9b3a26' : 'rgba(44,24,16,0.22)';
+      ctx.lineWidth = isSel ? 2 : 1.2;
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    if (isSel) {
+      ctx.beginPath();
+      ctx.arc(m.mx, m.my, 5, 0, Math.PI * 2);
+      ctx.fillStyle = '#9b3a26';
+      ctx.fill();
+      ctx.strokeStyle = '#f4ecd8';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+  }
+
+  var maxPop = 1000;
+  for (var i = 0; i < scenario.regions.length; i++) {
+    var p = scenario.regions[i].population || 1000;
+    if (p > maxPop) maxPop = p;
+  }
+
+  for (var i = 0; i < scenario.regions.length; i++) {
+    var r = scenario.regions[i];
+    var pos = w2s(r.lat || 0, r.lon || 0);
+    var pop = r.population || 1000;
+    var rad = 10 + Math.sqrt(pop / maxPop) * 16;
+    var col = r.polity_id ? (polityColor[r.polity_id] || '#888') : '#888';
+    var isSel = selected && selected.type === 'region' && selected.id === r.id;
+
+    if (isSel) {
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, rad + 8, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(184,115,51,0.18)';
+      ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.arc(pos.x, pos.y, rad, 0, Math.PI * 2);
+    ctx.fillStyle = col;
+    ctx.globalAlpha = 0.8;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = isSel ? '#b87333' : 'rgba(44,24,16,0.45)';
+    ctx.lineWidth = isSel ? 2.5 : 1.2;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(pos.x, pos.y, rad * 0.55, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.lineWidth = 0.7;
+    ctx.stroke();
+
+    var badges = [];
+    if (r.has_iron) badges.push('Fe');
+    if (r.has_copper) badges.push('Cu');
+    if (r.has_precious) badges.push('Au');
+    if (badges.length) {
+      ctx.font = '500 8px "Source Code Pro", monospace';
+      ctx.fillStyle = 'rgba(44,24,16,0.65)';
+      ctx.textAlign = 'left';
+      ctx.fillText(badges.join(' '), pos.x + rad + 3, pos.y - 2);
+    }
+
+    ctx.fillStyle = 'rgba(44,24,16,0.85)';
+    ctx.font = 'italic 12px "IM Fell English", serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(r.name || r.id, pos.x, pos.y + rad + 15);
+
+    ctx.fillStyle = 'rgba(44,24,16,0.45)';
+    ctx.font = '10px "Source Code Pro", monospace';
+    var popStr = pop >= 1000 ? Math.round(pop / 1000) + 'k' : ('' + pop);
+    ctx.fillText(popStr, pos.x, pos.y + 4);
+    ctx.textAlign = 'start';
+  }
+}
+
+// MOUSE
+canvas.addEventListener('mousedown', function(e) {
+  var rect = canvas.getBoundingClientRect();
+  var mx = e.clientX - rect.left;
+  var my = e.clientY - rect.top;
+
+  if (e.ctrlKey || e.metaKey) {
+    for (var i = 0; i < scenario.connections.length; i++) {
+      var m = connMid(scenario.connections[i]);
+      if (!m) continue;
+      var dx = mx - m.mx, dy = my - m.my;
+      if (dx * dx + dy * dy < 200) {
+        draggingCP = {connIdx: i};
+        selected = {type: 'connection', id: i};
+        refresh();
+        return;
+      }
+    }
+  }
+
+  var maxPop = 1000;
+  for (var i = 0; i < scenario.regions.length; i++) {
+    var p = scenario.regions[i].population || 1000;
+    if (p > maxPop) maxPop = p;
+  }
+  for (var i = 0; i < scenario.regions.length; i++) {
+    var r = scenario.regions[i];
+    var pos = w2s(r.lat || 0, r.lon || 0);
+    var rad = 10 + Math.sqrt((r.population || 1000) / maxPop) * 16;
+    var dx = mx - pos.x, dy = my - pos.y;
+    if (dx * dx + dy * dy < (rad + 6) * (rad + 6)) {
+      selected = {type: 'region', id: r.id};
+      dragging = r;
+      dragOffset = {x: mx - pos.x, y: my - pos.y};
+      refresh();
+      return;
+    }
+  }
+
+  if (e.shiftKey) {
+    var wc = s2w(mx, my);
+    var id = 'region_' + (scenario.regions.length + 1);
+    scenario.regions.push({
+      id: id, name: 'New Region', population: 5000,
+      lat: wc.lat, lon: wc.lon,
+      economy_type: 'agricultural', ethnic: 'default',
+      culture: [0, 0, 0, 0], neighbors: [],
+      environment: {biome: 'TEMPERATE_FOREST', area: 80000, soil: 0.7, forest: 0.4, water: 0.7, land_ag: 30000},
+      climate: {solar: 0.6, temp: 13, precip: 800, wind: 0.5}
+    });
+    selected = {type: 'region', id: id};
+    changed();
+    return;
+  }
+
+  selected = null;
+  refresh();
+});
+
+canvas.addEventListener('mousemove', function(e) {
+  var rect = canvas.getBoundingClientRect();
+  var mx = e.clientX - rect.left;
+  var my = e.clientY - rect.top;
+
+  if (dragging) {
+    var wc = s2w(mx - dragOffset.x, my - dragOffset.y);
+    dragging.lat = wc.lat;
+    dragging.lon = wc.lon;
+    drawMap();
+  } else if (draggingCP) {
+    var c = scenario.connections[draggingCP.connIdx];
+    var ra = findR(c.a);
+    var rb = findR(c.b);
+    if (ra && rb) {
+      var pa = w2s(ra.lat || 0, ra.lon || 0);
+      var pb = w2s(rb.lat || 0, rb.lon || 0);
+      c.cx = (mx - (pa.x + pb.x) / 2) / 50;
+      c.cy = (my - (pa.y + pb.y) / 2) / 50;
+    }
+    drawMap();
+  }
+});
+
+canvas.addEventListener('mouseup', function() {
+  if (dragging || draggingCP) {
+    dragging = null;
+    draggingCP = null;
+    autosave();
+    refreshPropEditor();
+  }
+});
+
+// INIT
+window.addEventListener('resize', resizeCanvas);
+
+if (autoload()) {
+  if (scenario.background_map) loadBgMap(scenario.background_map);
+}
+
+resizeCanvas();
+refresh();
+</script>
+</body>
+</html>

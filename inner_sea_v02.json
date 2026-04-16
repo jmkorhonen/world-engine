@@ -1,0 +1,878 @@
+{
+  "meta": {
+    "name": "The Inner Sea",
+    "start_year": 10000,
+    "start_season": "SPRING",
+    "random_seed": 42,
+    "tech_level": "early_modern"
+  },
+  "regions": [
+    {
+      "id": "tidemark",
+      "name": "Tidemark",
+      "lat": 0.0,
+      "lon": 0.0,
+      "population": 12000,
+      "polity_id": "tidemark",
+      "economy_type": "agricultural",
+      "neighbors": [
+        "greenhollow",
+        "ashford",
+        "irondale",
+        "stormhaven",
+        "reefport"
+      ],
+      "culture": [
+        0.25,
+        0.35,
+        0.25,
+        0.75
+      ],
+      "ethnic": "Tidefolk",
+      "has_port": true,
+      "has_iron": false,
+      "has_copper": false,
+      "environment": {
+        "terrain": [
+          "COASTAL",
+          "PLAINS"
+        ],
+        "area": 80000,
+        "coastal": true,
+        "river": true,
+        "biome": "TEMPERATE_FOREST",
+        "soil": 0.75,
+        "forest": 0.45,
+        "water": 0.8,
+        "land_ag": 35000,
+        "land_forest": 10000,
+        "land_urban": 8000
+      },
+      "climate": {
+        "solar": 0.6,
+        "temp": 14,
+        "precip": 850,
+        "wind": 0.7
+      }
+    },
+    {
+      "id": "greenhollow",
+      "name": "Greenhollow",
+      "lat": 0.0,
+      "lon": 0.0,
+      "population": 9000,
+      "polity_id": "tidemark",
+      "economy_type": "agricultural",
+      "neighbors": [
+        "tidemark",
+        "ashford"
+      ],
+      "culture": [
+        -0.25,
+        0.25,
+        -0.25,
+        -0.15000000000000002
+      ],
+      "ethnic": "Tidefolk",
+      "has_port": false,
+      "has_iron": false,
+      "has_copper": false,
+      "environment": {
+        "terrain": [
+          "RIVER_VALLEY",
+          "PLAINS"
+        ],
+        "area": 110000,
+        "coastal": false,
+        "river": true,
+        "biome": "TEMPERATE_FOREST",
+        "soil": 0.92,
+        "forest": 0.5,
+        "water": 0.9,
+        "land_ag": 65000,
+        "land_forest": 15000,
+        "land_urban": 1500
+      },
+      "climate": {
+        "solar": 0.6,
+        "temp": 13,
+        "precip": 900,
+        "wind": 0.5
+      }
+    },
+    {
+      "id": "ashford",
+      "name": "Ashford",
+      "lat": 0.0,
+      "lon": 0.0,
+      "population": 8000,
+      "polity_id": "tidemark",
+      "economy_type": "agricultural",
+      "neighbors": [
+        "tidemark",
+        "greenhollow",
+        "highpass",
+        "deepwood",
+        "saltmarsh"
+      ],
+      "culture": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.15000000000000002,
+        0.55
+      ],
+      "ethnic": "Tidefolk",
+      "has_port": false,
+      "has_iron": false,
+      "has_copper": false,
+      "environment": {
+        "terrain": [
+          "RIVER_VALLEY",
+          "PLAINS"
+        ],
+        "area": 70000,
+        "coastal": false,
+        "river": true,
+        "biome": "TEMPERATE_FOREST",
+        "soil": 0.7,
+        "forest": 0.4,
+        "water": 0.75,
+        "land_ag": 30000,
+        "land_forest": 8000,
+        "land_urban": 5000
+      },
+      "climate": {
+        "solar": 0.58,
+        "temp": 13,
+        "precip": 800,
+        "wind": 0.5
+      }
+    },
+    {
+      "id": "irondale",
+      "name": "Irondale",
+      "lat": 0.0,
+      "lon": 0.0,
+      "population": 11000,
+      "polity_id": "ironhold",
+      "economy_type": "agricultural",
+      "neighbors": [
+        "tidemark",
+        "dustmere",
+        "copperridge",
+        "highpass",
+        "reefport"
+      ],
+      "culture": [
+        0.05,
+        -0.25,
+        0.35,
+        0.15000000000000002
+      ],
+      "ethnic": "Ironborn",
+      "has_port": true,
+      "has_iron": true,
+      "has_copper": false,
+      "environment": {
+        "terrain": [
+          "COASTAL",
+          "HILLS"
+        ],
+        "area": 85000,
+        "coastal": true,
+        "river": false,
+        "biome": "TEMPERATE_FOREST",
+        "soil": 0.55,
+        "forest": 0.35,
+        "water": 0.65,
+        "land_ag": 28000,
+        "land_forest": 12000,
+        "land_urban": 6000
+      },
+      "climate": {
+        "solar": 0.55,
+        "temp": 12,
+        "precip": 700,
+        "wind": 0.5
+      }
+    },
+    {
+      "id": "dustmere",
+      "name": "Dustmere",
+      "lat": 0.0,
+      "lon": 0.0,
+      "population": 5000,
+      "polity_id": "ironhold",
+      "economy_type": "agricultural",
+      "neighbors": [
+        "irondale",
+        "saltmarsh"
+      ],
+      "culture": [
+        -0.45,
+        -0.35000000000000003,
+        -0.15000000000000002,
+        -0.5499999999999999
+      ],
+      "ethnic": "Ironborn",
+      "has_port": false,
+      "has_iron": false,
+      "has_copper": false,
+      "environment": {
+        "terrain": [
+          "PLAINS",
+          "HILLS"
+        ],
+        "area": 95000,
+        "coastal": false,
+        "river": false,
+        "biome": "GRASSLAND",
+        "soil": 0.45,
+        "forest": 0.15,
+        "water": 0.4,
+        "land_ag": 40000,
+        "land_forest": 5000,
+        "land_urban": 1000
+      },
+      "climate": {
+        "solar": 0.65,
+        "temp": 11,
+        "precip": 450,
+        "wind": 0.5
+      }
+    },
+    {
+      "id": "copperridge",
+      "name": "Copperridge",
+      "lat": 0.0,
+      "lon": 0.0,
+      "population": 4000,
+      "polity_id": "ironhold",
+      "economy_type": "agricultural",
+      "neighbors": [
+        "irondale",
+        "highpass"
+      ],
+      "culture": [
+        -0.15000000000000002,
+        -0.05,
+        -0.05,
+        -0.35000000000000003
+      ],
+      "ethnic": "Ironborn",
+      "has_port": false,
+      "has_iron": true,
+      "has_copper": true,
+      "environment": {
+        "terrain": [
+          "MOUNTAINS",
+          "HILLS"
+        ],
+        "area": 60000,
+        "coastal": false,
+        "river": false,
+        "biome": "ALPINE",
+        "soil": 0.35,
+        "forest": 0.3,
+        "water": 0.6,
+        "land_ag": 12000,
+        "land_forest": 8000,
+        "land_urban": 1500
+      },
+      "climate": {
+        "solar": 0.55,
+        "temp": 8,
+        "precip": 600,
+        "wind": 0.5
+      }
+    },
+    {
+      "id": "stormhaven",
+      "name": "Stormhaven",
+      "lat": 0.0,
+      "lon": 0.0,
+      "population": 6000,
+      "polity_id": "northern_league",
+      "economy_type": "agricultural",
+      "neighbors": [
+        "tidemark",
+        "deepwood"
+      ],
+      "culture": [
+        -0.05,
+        -0.15000000000000002,
+        -0.35000000000000003,
+        -0.05
+      ],
+      "ethnic": "Nordling",
+      "has_port": true,
+      "has_iron": false,
+      "has_copper": false,
+      "environment": {
+        "terrain": [
+          "COASTAL",
+          "HILLS"
+        ],
+        "area": 100000,
+        "coastal": true,
+        "river": false,
+        "biome": "BOREAL_FOREST",
+        "soil": 0.5,
+        "forest": 0.75,
+        "water": 0.8,
+        "land_ag": 20000,
+        "land_forest": 25000,
+        "land_urban": 2000
+      },
+      "climate": {
+        "solar": 0.45,
+        "temp": 7,
+        "precip": 750,
+        "wind": 0.8
+      }
+    },
+    {
+      "id": "deepwood",
+      "name": "Deepwood",
+      "lat": 0.0,
+      "lon": 0.0,
+      "population": 3500,
+      "polity_id": "northern_league",
+      "economy_type": "agricultural",
+      "neighbors": [
+        "stormhaven",
+        "ashford"
+      ],
+      "culture": [
+        -0.25,
+        0.05,
+        -0.45,
+        -0.45
+      ],
+      "ethnic": "Nordling",
+      "has_port": false,
+      "has_iron": false,
+      "has_copper": false,
+      "environment": {
+        "terrain": [
+          "PLAINS",
+          "HILLS"
+        ],
+        "area": 120000,
+        "coastal": false,
+        "river": false,
+        "biome": "BOREAL_FOREST",
+        "soil": 0.45,
+        "forest": 0.85,
+        "water": 0.75,
+        "land_ag": 15000,
+        "land_forest": 35000,
+        "land_urban": 800
+      },
+      "climate": {
+        "solar": 0.45,
+        "temp": 6,
+        "precip": 700,
+        "wind": 0.5
+      }
+    },
+    {
+      "id": "sunvale",
+      "name": "Sunvale",
+      "lat": 0.0,
+      "lon": 0.0,
+      "population": 10000,
+      "polity_id": "sunward",
+      "economy_type": "agricultural",
+      "neighbors": [
+        "reefport",
+        "saltmarsh"
+      ],
+      "culture": [
+        0.15000000000000002,
+        0.25,
+        0.25,
+        0.45
+      ],
+      "ethnic": "Sunfolk",
+      "has_port": true,
+      "has_iron": false,
+      "has_copper": false,
+      "environment": {
+        "terrain": [
+          "COASTAL",
+          "PLAINS"
+        ],
+        "area": 90000,
+        "coastal": true,
+        "river": false,
+        "biome": "SHRUBLAND",
+        "soil": 0.6,
+        "forest": 0.25,
+        "water": 0.5,
+        "land_ag": 40000,
+        "land_forest": 8000,
+        "land_urban": 4000
+      },
+      "climate": {
+        "solar": 0.75,
+        "temp": 18,
+        "precip": 600,
+        "wind": 0.4
+      }
+    },
+    {
+      "id": "reefport",
+      "name": "Reefport",
+      "lat": 0.0,
+      "lon": 0.0,
+      "population": 5000,
+      "polity_id": "sunward",
+      "economy_type": "agricultural",
+      "neighbors": [
+        "sunvale",
+        "tidemark",
+        "irondale"
+      ],
+      "culture": [
+        0.25,
+        -0.05,
+        0.35,
+        0.65
+      ],
+      "ethnic": "Sunfolk",
+      "has_port": true,
+      "has_iron": false,
+      "has_copper": false,
+      "environment": {
+        "terrain": [
+          "ISLAND",
+          "COASTAL"
+        ],
+        "area": 40000,
+        "coastal": true,
+        "river": false,
+        "biome": "SHRUBLAND",
+        "soil": 0.4,
+        "forest": 0.15,
+        "water": 0.4,
+        "land_ag": 12000,
+        "land_forest": 3000,
+        "land_urban": 3000
+      },
+      "climate": {
+        "solar": 0.7,
+        "temp": 17,
+        "precip": 550,
+        "wind": 0.6
+      }
+    },
+    {
+      "id": "saltmarsh",
+      "name": "Saltmarsh",
+      "lat": 0.0,
+      "lon": 0.0,
+      "population": 4500,
+      "polity_id": "sunward",
+      "economy_type": "agricultural",
+      "neighbors": [
+        "sunvale",
+        "ashford",
+        "dustmere"
+      ],
+      "culture": [
+        0.05,
+        0.15000000000000002,
+        -0.05,
+        0.25
+      ],
+      "ethnic": "Sunfolk",
+      "has_port": false,
+      "has_iron": false,
+      "has_copper": false,
+      "environment": {
+        "terrain": [
+          "COASTAL",
+          "DELTA"
+        ],
+        "area": 65000,
+        "coastal": true,
+        "river": true,
+        "biome": "WETLAND",
+        "soil": 0.7,
+        "forest": 0.2,
+        "water": 0.85,
+        "land_ag": 25000,
+        "land_forest": 5000,
+        "land_urban": 2000
+      },
+      "climate": {
+        "solar": 0.68,
+        "temp": 16,
+        "precip": 650,
+        "wind": 0.5
+      }
+    },
+    {
+      "id": "highpass",
+      "name": "Highpass",
+      "lat": 0.0,
+      "lon": 0.0,
+      "population": 2500,
+      "polity_id": "ironhold",
+      "economy_type": "agricultural",
+      "neighbors": [
+        "ashford",
+        "irondale",
+        "copperridge"
+      ],
+      "culture": [
+        -0.15000000000000002,
+        -0.45,
+        -0.25,
+        -0.25
+      ],
+      "ethnic": "Ironborn",
+      "has_port": false,
+      "has_iron": false,
+      "has_copper": false,
+      "environment": {
+        "terrain": [
+          "MOUNTAINS"
+        ],
+        "area": 45000,
+        "coastal": false,
+        "river": false,
+        "biome": "ALPINE",
+        "soil": 0.3,
+        "forest": 0.25,
+        "water": 0.55,
+        "land_ag": 8000,
+        "land_forest": 5000,
+        "land_urban": 1500
+      },
+      "climate": {
+        "solar": 0.55,
+        "temp": 5,
+        "precip": 700,
+        "wind": 0.5
+      }
+    }
+  ],
+  "connections": [
+    {
+      "a": "tidemark",
+      "b": "irondale",
+      "type": "COASTAL_SEA_ROUTE",
+      "friction": 0.5,
+      "capacity": 500,
+      "distance": 2.0,
+      "cx": 0.0,
+      "cy": 0.0
+    },
+    {
+      "a": "tidemark",
+      "b": "stormhaven",
+      "type": "COASTAL_SEA_ROUTE",
+      "friction": 0.7,
+      "capacity": 300,
+      "distance": 3.0,
+      "cx": 0.0,
+      "cy": 0.0
+    },
+    {
+      "a": "tidemark",
+      "b": "reefport",
+      "type": "COASTAL_SEA_ROUTE",
+      "friction": 0.6,
+      "capacity": 400,
+      "distance": 4.0,
+      "cx": 0.0,
+      "cy": 0.0
+    },
+    {
+      "a": "irondale",
+      "b": "reefport",
+      "type": "COASTAL_SEA_ROUTE",
+      "friction": 0.6,
+      "capacity": 350,
+      "distance": 3.0,
+      "cx": 0.0,
+      "cy": 0.0
+    },
+    {
+      "a": "sunvale",
+      "b": "reefport",
+      "type": "COASTAL_SEA_ROUTE",
+      "friction": 0.4,
+      "capacity": 500,
+      "distance": 1.5,
+      "cx": 0.0,
+      "cy": 0.0
+    },
+    {
+      "a": "tidemark",
+      "b": "greenhollow",
+      "type": "LAND_BORDER",
+      "friction": 1.0,
+      "capacity": 300,
+      "distance": 1.0,
+      "cx": 0.0,
+      "cy": 0.0
+    },
+    {
+      "a": "tidemark",
+      "b": "ashford",
+      "type": "LAND_BORDER",
+      "friction": 1.0,
+      "capacity": 300,
+      "distance": 1.0,
+      "cx": 0.0,
+      "cy": 0.0
+    },
+    {
+      "a": "greenhollow",
+      "b": "ashford",
+      "type": "LAND_BORDER",
+      "friction": 1.0,
+      "capacity": 300,
+      "distance": 1.0,
+      "cx": 0.0,
+      "cy": 0.0
+    },
+    {
+      "a": "irondale",
+      "b": "dustmere",
+      "type": "LAND_BORDER",
+      "friction": 1.2,
+      "capacity": 300,
+      "distance": 1.0,
+      "cx": 0.0,
+      "cy": 0.0
+    },
+    {
+      "a": "stormhaven",
+      "b": "deepwood",
+      "type": "LAND_BORDER",
+      "friction": 1.3,
+      "capacity": 300,
+      "distance": 1.0,
+      "cx": 0.0,
+      "cy": 0.0
+    },
+    {
+      "a": "ashford",
+      "b": "deepwood",
+      "type": "LAND_BORDER",
+      "friction": 1.5,
+      "capacity": 300,
+      "distance": 1.0,
+      "cx": 0.0,
+      "cy": 0.0
+    },
+    {
+      "a": "saltmarsh",
+      "b": "ashford",
+      "type": "LAND_BORDER",
+      "friction": 1.3,
+      "capacity": 300,
+      "distance": 1.0,
+      "cx": 0.0,
+      "cy": 0.0
+    },
+    {
+      "a": "saltmarsh",
+      "b": "dustmere",
+      "type": "LAND_BORDER",
+      "friction": 2.0,
+      "capacity": 300,
+      "distance": 1.0,
+      "cx": 0.0,
+      "cy": 0.0
+    },
+    {
+      "a": "sunvale",
+      "b": "saltmarsh",
+      "type": "LAND_BORDER",
+      "friction": 1.0,
+      "capacity": 300,
+      "distance": 1.0,
+      "cx": 0.0,
+      "cy": 0.0
+    },
+    {
+      "a": "ashford",
+      "b": "highpass",
+      "type": "MOUNTAIN_PASS",
+      "friction": 3.0,
+      "capacity": 100,
+      "distance": 1.5,
+      "cx": 0.0,
+      "cy": 0.0
+    },
+    {
+      "a": "irondale",
+      "b": "highpass",
+      "type": "MOUNTAIN_PASS",
+      "friction": 3.0,
+      "capacity": 100,
+      "distance": 1.5,
+      "cx": 0.0,
+      "cy": 0.0
+    },
+    {
+      "a": "copperridge",
+      "b": "highpass",
+      "type": "MOUNTAIN_PASS",
+      "friction": 3.0,
+      "capacity": 100,
+      "distance": 1.5,
+      "cx": 0.0,
+      "cy": 0.0
+    },
+    {
+      "a": "irondale",
+      "b": "copperridge",
+      "type": "MOUNTAIN_PASS",
+      "friction": 2.5,
+      "capacity": 100,
+      "distance": 1.5,
+      "cx": 0.0,
+      "cy": 0.0
+    }
+  ],
+  "polities": [
+    {
+      "id": "tidemark",
+      "name": "Maritime Republic of Tidemark",
+      "regions": [
+        "tidemark",
+        "greenhollow",
+        "ashford"
+      ],
+      "capital": "tidemark",
+      "governance": [
+        0.4,
+        0.75,
+        0.65
+      ],
+      "institutions": 0.7,
+      "legitimacy": 0.72,
+      "asabiyyah": 0.55,
+      "tax_rate": 0.12,
+      "culture": [
+        0.1,
+        0.2,
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "id": "ironhold",
+      "name": "Kingdom of Ironhold",
+      "regions": [
+        "irondale",
+        "dustmere",
+        "copperridge",
+        "highpass"
+      ],
+      "capital": "irondale",
+      "governance": [
+        0.8,
+        0.35,
+        0.2
+      ],
+      "institutions": 0.5,
+      "legitimacy": 0.6,
+      "asabiyyah": 0.6,
+      "tax_rate": 0.18,
+      "culture": [
+        0.0,
+        -0.3,
+        0.2,
+        -0.1
+      ]
+    },
+    {
+      "id": "northern_league",
+      "name": "Northern League",
+      "regions": [
+        "stormhaven",
+        "deepwood"
+      ],
+      "capital": "stormhaven",
+      "governance": [
+        0.2,
+        0.6,
+        0.85
+      ],
+      "institutions": 0.55,
+      "legitimacy": 0.75,
+      "asabiyyah": 0.7,
+      "tax_rate": 0.1,
+      "culture": [
+        -0.2,
+        -0.1,
+        -0.4,
+        -0.2
+      ]
+    },
+    {
+      "id": "sunward",
+      "name": "Sunward Principality",
+      "regions": [
+        "sunvale",
+        "reefport",
+        "saltmarsh"
+      ],
+      "capital": "sunvale",
+      "governance": [
+        0.6,
+        0.55,
+        0.4
+      ],
+      "institutions": 0.6,
+      "legitimacy": 0.65,
+      "asabiyyah": 0.5,
+      "tax_rate": 0.14,
+      "culture": [
+        0.1,
+        0.1,
+        0.1,
+        0.4
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "a": "tidemark",
+      "b": "ironhold",
+      "relation": -0.1
+    },
+    {
+      "a": "tidemark",
+      "b": "northern_league",
+      "relation": 0.3
+    },
+    {
+      "a": "tidemark",
+      "b": "sunward",
+      "relation": 0.4
+    },
+    {
+      "a": "ironhold",
+      "b": "northern_league",
+      "relation": -0.2
+    },
+    {
+      "a": "ironhold",
+      "b": "sunward",
+      "relation": 0.0
+    },
+    {
+      "a": "northern_league",
+      "b": "sunward",
+      "relation": 0.1
+    }
+  ]
+}
