@@ -911,7 +911,7 @@ def run():
 
     # Charts
     print("\nGenerating charts...")
-    plot_inner_sea(recorder, "/mnt/user-data/outputs/inner_sea")
+    plot_inner_sea(recorder, "outputs/inner_sea")
     print("\n✓ Complete.")
 
 
